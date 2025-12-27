@@ -1,0 +1,60 @@
+SELECT       *from alinan_sut
+where sut_lt < (select avg (sut_lt)
+from alinan_sut
+
+
+
+
+SELECT        musteri_kodu, SUM(sut_tutar) AS Expr1
+FROM            alinan_sut
+GROUP BY musteri_kodu
+
+
+
+
+SELECT        AVG(Expr1) AS Expr1
+FROM            (SELECT        musteri_kodu, SUM(sut_tutar) AS Expr1
+                          FROM            alinan_sut
+                          GROUP BY musteri_kodu) AS derivedtbl_1
+
+
+
+
+SELECT  sum(sut_tutar), sum(urun_tutar) 
+FROM alinan_sut
+INNER JOIN verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+
+GROUP by alinan_sut.musteri_kodu
+
+
+
+
+
+create procedure musteri_hesap_getir
+@p1 int 
+as begin
+SELECT        SUM(alinan_sut.sut_tutar) AS Expr1, SUM(verilen_urun.urun_tutar) AS Expr2, alinan_sut.musteri_kodu
+FROM            alinan_sut INNER JOIN
+                         verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+where alinan_sut.musteri_kodu = @p1
+GROUP BY alinan_sut.musteri_kodu
+
+
+
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
